@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>奇美月—教學共識營報名表</title>
+    <style>
+        /* 🎨 全局設定與迪士尼風格化 */
+        body {
+            font-family: 'Arial', 'Microsoft JhengHei', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #F8F8F8;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* 🍊 流動的愛馬仕橘線條背景 (使用漸變模擬流動感) */
+        .background-flow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                135deg,
+                #FF9933 0%, /* 愛馬仕橘 */
+                #FF6600 25%, /* 深橘 */
+                #FFD700 50%, /* 金色/亮黃 */
+                #FF6600 75%,
+                #FF9933 100%
+            );
+            background-size: 400% 400%;
+            animation: flowBackground 15s ease infinite alternate;
+            z-index: -1;
+            opacity: 0.7;
+        }
+
+        @keyframes flowBackground {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+
+        /* 👑 標題區塊 - 營造海報感 */
+        .header {
+            text-align: center;
+            padding: 40px 20px 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-bottom: 5px solid #005A9C; /* 迪士尼藍色邊框 */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 10;
+        }
+
+        .header h1 {
+            font-size: 2.8em;
+            color: #E30022; /* 鮮豔的紅色 */
+            text-shadow: 3px 3px #FFD700, -3px -3px #005A9C; /* 金色/藍色對比陰影 */
+            margin-bottom: 5px;
+            letter-spacing: 2px;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            color: #005A9C;
+            font-weight: bold;
+        }
+
+        /* 🌟 活動卡片/表單區塊 */
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 5;
+        }
+
+        .section-title {
+            font-size: 1.8em;
+            color: #005A9C;
+            border-left: 8px solid #E30022;
+            padding-left: 15px;
+            margin-top: 30px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        /* 📋 資訊與議程列表 */
+        .info-list, .agenda-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .info-list li, .agenda-list li {
+            background-color: #FFFACD;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border: 1px solid #FFD700;
+            font-size: 1.1em;
+        }
+
+        .info-list strong {
+            color: #E30022;
+            min-width: 80px;
+            display: inline-block;
+        }
+
+        /* 📝 表單欄位 */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #333;
+            font-size: 1.1em;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 1em;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #005A9C;
+            box-shadow: 0 0 8px rgba(0, 90, 156, 0.5);
+            outline: none;
+        }
+
+        .required-tag {
+            color: #E30022;
+            margin-left: 5px;
+            font-weight: normal;
+        }
+        
+        /* 🚨 錯誤訊息樣式 */
+        .error-message {
+            color: #E30022;
+            font-size: 0.9em;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        /* 🔘 按鈕 */
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin-top: 30px;
+            background-color: #E30022;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.5em;
+            cursor: pointer;
+            box-shadow: 0 5px #B3001A;
+            transition: background-color 0.1s, transform 0.1s, box-shadow 0.1s;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .submit-btn:hover {
+            background-color: #B3001A;
+        }
+
+        .submit-btn:active {
+            box-shadow: 0 2px #B3001A;
+            transform: translateY(3px);
+        }
+
+        /* 📜 備註區塊 */
+        .note {
+            text-align: center;
+            margin-top: 25px;
+            padding: 15px;
+            background-color: #F0F8FF;
+            border-radius: 10px;
+            border: 1px dashed #005A9C;
+            color: #333;
+            font-size: 0.95em;
+        }
+
+        .organizer {
+            text-align: right;
+            font-style: italic;
+            color: #666;
+            margin-top: 20px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background-flow"></div>
+
+    <div class="header">
+        <h1>奇美月—教學共識營議</h1>
+        <p>CHIMEI TEACHING CONSENSUS CAMP</p>
+    </div>
+
+    <div class="container">
+
+        <h2 class="section-title">活動資訊 📅</h2>
+        <ul class="info-list">
+            <li><strong>主題:</strong> 教學共識營議</li>
+            <li><strong>地點:</strong> 奇美博物館豐收廳</li>
+            <li><strong>主辦:</strong> 奇美醫院教學部</li>
+            <li><strong>日期:</strong> 2025 年 11 月 23 日 (日)</li>
+            <li><strong>時間:</strong> 14:00 - 17:00 (共 3 小時)</li>
+        </ul>
+
+        <h2 class="section-title">活動議程 ⏰</h2>
+        <ul class="agenda-list">
+            <li>12:45-13:00 — 報到及入場</li>
+            <li>13:00-13:10 — 長官致詞</li>
+            <li>13:10-13:25 — 醫學教育前瞻與未來</li>
+            <li>13:25-14:20 — 教學型主治醫師未來教學計畫報告</li>
+        </ul>
+
+        <h2 class="section-title">基本資料填寫 ✍️</h2>
+        <form id="registrationForm" onsubmit="submitForm(event)">
+            <div class="form-group">
+                <label for="name">姓名<span class="required-tag">(必填)</span></label>
+                <input type="text" id="name" name="name" placeholder="請輸入您的姓名">
+                <div id="nameError" class="error-message">請填寫姓名。</div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">電子郵件 (Email)<span class="required-tag">(必填)</span></label>
+                <input type="text" id="email" name="email" placeholder="請輸入您的Email以利聯繫">
+                <div id="emailError" class="error-message">請輸入有效的 Email 地址。</div>
+            </div>
+
+            <div class="form-group">
+                <label for="unit">單位<span class="required-tag">(必填)</span></label>
+                <input type="text" id="unit" name="unit" placeholder="請輸入您所屬的單位">
+                <div id="unitError" class="error-message">請填寫單位。</div>
+            </div>
+
+            <div class="form-group">
+                <label for="title">職稱<span class="required-tag">(必填)</span></label>
+                <select id="title" name="title">
+                    <option value="">請選擇您的職稱</option>
+                    <option value="醫師">醫師</option>
+                    <option value="護理師">護理師</option>
+                    <option value="醫事人員">醫事人員</option>
+                    <option value="行政人員">行政人員</option>
+                    <option value="其他">其他</option>
+                </select>
+                <div id="titleError" class="error-message">請選擇職稱。</div>
+            </div>
+
+            <button type="submit" class="submit-btn">魔法啟程！立即報名</button>
+        </form>
+
+        <div class="note">
+            **重要提醒:** 本報名資料僅供本次研討會聯繫與餐點統計使用。
+        </div>
+
+        <div class="organizer">
+            主辦單位: 奇美醫院教學部
+        </div>
+
+    </div>
+
+    <script>
+        // 🚨 這是整合了您的 Apps Script 網址的部分
+        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyFP4hoe4i6CklMo2vI_2OqqcZlSXRKTCFnW1jcUvSGSxw67HeOUCsDQwyGU-ZAx38VSw/exec';
+        
+        function showMessage(msg, isError = false) {
+            alert(msg);
+            // 實際應用中，建議使用更美觀的提示框取代 alert
+        }
+
+        // 表單驗證功能
+        function validateForm() {
+            let isValid = true;
+            
+            const fields = ['name', 'email', 'unit', 'title'];
+            const data = {};
+            
+            // 隱藏所有錯誤訊息並收集資料
+            fields.forEach(field => {
+                const inputElement = document.getElementById(field);
+                const errorElement = document.getElementById(field + 'Error');
+                errorElement.style.display = 'none';
+                data[field] = inputElement.value.trim();
+            });
+
+            // 1. 姓名驗證
+            if (data.name === "") {
+                document.getElementById('nameError').textContent = "請填寫姓名。";
+                document.getElementById('nameError').style.display = 'block';
+                isValid = false;
+            }
+
+            // 2. Email 驗證 (格式與非空)
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; 
+            if (data.email === "") {
+                document.getElementById('emailError').textContent = "請填寫電子郵件地址。";
+                document.getElementById('emailError').style.display = 'block';
+                isValid = false;
+            } else if (!emailPattern.test(data.email)) {
+                document.getElementById('emailError').textContent = "請輸入有效的 Email 地址 (例如: name@example.com)。";
+                document.getElementById('emailError').style.display = 'block';
+                isValid = false;
+            }
+
+            // 3. 單位驗證
+            if (data.unit === "") {
+                document.getElementById('unitError').textContent = "請填寫單位。";
+                document.getElementById('unitError').style.display = 'block';
+                isValid = false;
+            }
+
+            // 4. 職稱驗證
+            if (data.title === "") {
+                document.getElementById('titleError').textContent = "請選擇職稱。";
+                document.getElementById('titleError').style.display = 'block';
+                isValid = false;
+            }
+            
+            if (!isValid) {
+                 // 滾動到第一個錯誤欄位
+                 const firstError = document.querySelector('.error-message[style*="block"]');
+                 if (firstError) {
+                     firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                 }
+                 return null; // 驗證失敗
+            }
+            
+            return data; // 驗證成功
+        }
+
+
+        // 表單提交處理函數 (使用 Fetch API 提交至 Apps Script)
+        async function submitForm(event) {
+            event.preventDefault(); // 阻止瀏覽器預設的表單提交
+            
+            const data = validateForm();
+            if (!data) {
+                return; // 驗證失敗，停止提交
+            }
+
+            const form = document.getElementById('registrationForm');
+            const submitBtn = document.querySelector('.submit-btn');
+
+            // 啟用讀取狀態
+            submitBtn.disabled = true;
+            submitBtn.textContent = '提交中...請稍候';
+            
+            // 將 data 物件轉換為 FormData，以便 POST 提交給 Apps Script
+            const formData = new FormData();
+            for (const key in data) {
+                formData.append(key, data[key]);
+            }
+
+            try {
+                const response = await fetch(APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    body: formData,
+                });
+
+                // Apps Script 會返回一個 JSON 格式的回覆
+                const result = await response.json();
+
+                if (result.result === 'success') {
+                    showMessage('✅ 報名成功！資料已自動寫入 Google Sheets。', false);
+                    form.reset(); // 清空表單
+                } else {
+                    // Apps Script 返回了錯誤
+                    showMessage('❌ 報名失敗：伺服器端錯誤，請檢查 Google Sheets 或 Apps Script。', true);
+                    console.error('Apps Script Error:', result.message);
+                }
+            } catch (error) {
+                // 網路或其他不可預期的錯誤
+                showMessage('❌ 提交失敗：請檢查網路連線。', true);
+                console.error('Submission Error:', error);
+            } finally {
+                // 恢復按鈕狀態
+                submitBtn.disabled = false;
+                submitBtn.textContent = '魔法啟程！立即報名';
+            }
+        }
+    </script>
+
+</body>
+</html>
